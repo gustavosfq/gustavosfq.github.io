@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color Says EXTREME</title>
+<meta name="description" content="A pixel-art memory game: repeat the colors, beat the daily challenge and climb the world ranking.">
+<meta property="og:title" content="Color Says EXTREME">
+<meta property="og:image" content="https://gustavosfq.github.io/colorsaysextreme/icon.png">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:P;src:url(PressStart2P-Regular.ttf)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#1b1c2a;color:#fff;font-family:P,monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px;text-align:center}
+img{width:112px;height:112px;image-rendering:pixelated;border-radius:22px;box-shadow:0 8px 0 #0c0d14}
+h1{font-size:20px;line-height:1.5;margin:26px 0 6px}
+h1 b{display:block;color:#e0384c;font-size:28px;text-shadow:3px 3px 0 #7a1c28}
+p{font-family:system-ui,sans-serif;color:#c9cbe0;font-size:15px;max-width:340px;line-height:1.45;margin:10px 0 26px}
+a.btn{display:block;width:100%;max-width:340px;padding:18px 12px;margin:10px 0;font-size:12px;line-height:1.6;text-decoration:none;color:#1b1c2a;border-radius:6px}
+.play{background:#4cc46a;box-shadow:0 6px 0 #2a7a3e}
+.web{background:#f4c542;box-shadow:0 6px 0 #a8831f}
+.btn small{display:block;font-family:system-ui,sans-serif;font-size:13px;font-weight:600;opacity:.8}
+.first{order:-1}
+#btns{display:flex;flex-direction:column;align-items:center;width:100%}
+footer{margin-top:30px;font-family:system-ui,sans-serif;font-size:12px}
+footer a{color:#7f84a8}
+</style>
+</head>
+<body>
+<img src="icon.png" alt="">
+<h1>COLOR SAYS <b>EXTREME</b></h1>
+<p id="lead">Repeat the colors. Beat today's challenge. Climb the world ranking.</p>
+<div id="btns">
+<a class="btn play" id="play" href="https://play.google.com/store/apps/details?id=com.gustavo.colorsaysextreme&referrer=utm_source%3Dtiktok%26utm_medium%3Dbio%26utm_campaign%3Dlinkpage">ANDROID: GET IT FREE<small>Google Play</small></a>
+<a class="btn web" id="web" href="https://gustavosfq.itch.io/color-says-extreme">IPHONE / PC: PLAY NOW<small>Free in your browser, no download</small></a>
+</div>
+<footer><a href="privacy.html">Privacy</a></footer>
+<script>
+var es=/^es/i.test(navigator.language||"");
+if(es){document.documentElement.lang="es";
+document.getElementById("lead").textContent="Repite los colores. Supera el reto del día. Sube en el ranking mundial.";
+document.getElementById("play").innerHTML="ANDROID: DESCÁRGALO GRATIS<small>Google Play</small>";
+document.getElementById("web").innerHTML="IPHONE / PC: JUEGA YA<small>Gratis en el navegador, sin descargar</small>";}
+var src=new URLSearchParams(location.search).get("s");
+if(src){var p=document.getElementById("play");p.href=p.href.replace("utm_source%3Dtiktok","utm_source%3D"+encodeURIComponent(src));}
+if(/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)&&!/Android/.test(navigator.userAgent))document.getElementById("web").classList.add("first");
+</script>
+</body>
+</html>
